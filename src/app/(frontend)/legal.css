@@ -71,7 +71,7 @@
 }
 .legal-aside {
   position: sticky;
-  top: 24px;
+  top: 100px;
 }
 .legal-toc {
   border-radius: 20px;

@@ -29,6 +29,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Âncoras param abaixo do menu fixo. */
+  scroll-padding-top: 96px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -329,11 +331,26 @@ input:focus-visible {
 }
 
 /* Navegação */
-.nav {
+/* O menu fica fixo na janela desde o início, alinhado onde estaria dentro da caixa do topo
+   (20px da margem da página + 40px de respiro da caixa + 1px de borda). */
+.nav-slot {
   position: relative;
   z-index: 5;
+  height: 68px;
+}
+.nav {
+  position: fixed;
+  z-index: 50;
+  top: 41px;
+  left: 0;
+  right: 0;
+  width: calc(100% - 122px);
   max-width: 1240px;
   margin: 0 auto;
+  transition:
+    top 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
   height: 68px;
   border-radius: 999px;
   display: flex;
@@ -341,6 +358,11 @@ input:focus-visible {
   justify-content: space-between;
   gap: 16px;
   padding: 0 10px 0 24px;
+}
+.nav.is-stuck {
+  top: 12px;
+  background: rgba(16, 18, 16, 0.86);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 .nav-logo {
   display: flex;
@@ -958,6 +980,7 @@ input:focus-visible {
   .ck {
     animation: none;
   }
+  .nav,
   .btn,
   .card,
   .pill,
@@ -1015,6 +1038,13 @@ input:focus-visible {
   .nav-cta,
   .nav-enter {
     display: none;
+  }
+  .nav {
+    top: 37px;
+    width: calc(100% - 82px);
+  }
+  .nav.is-stuck {
+    top: 10px;
   }
   .btn {
     width: 100%;
