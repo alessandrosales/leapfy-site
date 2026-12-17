@@ -1,4 +1,5 @@
-const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/$/, '')
+/** Plataforma onde o aluno entra e assina. Pode ser trocada por NEXT_PUBLIC_APP_URL (ex.: um ambiente de teste). */
+const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://app.leapfy.com.br').replace(/\/$/, '')
 
 /** Endereços usados nas páginas do site. Os da plataforma vêm de NEXT_PUBLIC_APP_URL. */
 export const links = {
@@ -9,7 +10,8 @@ export const links = {
   terms: '/termos',
   login: `${appUrl}/entrar`,
   checkout: `${appUrl}/checkout`,
-  plans: '/#planos',
+  /** "Quero ser aluno", "Ver planos" e "Conhecer a mentoria" levam à escolha de plano na plataforma. */
+  plans: `${appUrl}/checkout`,
   instagram: '#instagram',
   youtube: '#youtube',
   telegram: '#telegram',
